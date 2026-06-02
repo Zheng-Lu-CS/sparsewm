@@ -1,0 +1,9 @@
+base_config: slot_final_base.yaml
+run_name: slot_final_latent_memory_pong
+env_id: ALE/Pong-v5
+data:
+  feature_dataset_path: data/atari/Pong_random_dino.pt
+  raw_dataset_path: data/atari/Pong_random.pt
+slot_memory:
+  mode: latent_memory
+  structural_prior: false

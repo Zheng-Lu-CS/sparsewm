@@ -1,0 +1,47 @@
+base_config: ../stagea_clean_cls_only.yaml
+run_name: slot_v2_competitive_k8_dropout02_pong
+output_dir: outputs/slot_v2
+env_id: ALE/Pong-v5
+data:
+  feature_dataset_path: data/atari/Pong_random_dino.pt
+  raw_dataset_path: data/atari/Pong_random.pt
+  sequence_length: 64
+  batch_size: 256
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
+  prefetch_factor: 2
+  train_fraction: 0.8
+  split_seed: 1
+slot_v2:
+  mode: slot_memory_v2_competitive
+  dynamic_slots: 8
+  global_slots: 2
+  current_patch_dropout: 0.2
+loss:
+  feature_weight: 1.0
+  corr_feature_weight: 0.2
+  reward_norm_weight: 0.1
+  continue_norm_weight: 0.1
+  value_norm_weight: 0.1
+  mem_aux_weight: 0.05
+  diversity_weight: 0.01
+  overlap_weight: 0.01
+  loss_ema_tau: 0.99
+  loss_ema_eps: 1.0e-6
+  multistep_feature_weights:
+    3: 0.1
+    5: 0.05
+train:
+  epochs: 1
+  updates_per_epoch: 2000
+  max_updates: 2000
+  log_every: 100
+  eval_every: 200
+  save_every: 1000
+  grad_accum_steps: 1
+eval:
+  batch_size: 64
+  rollout_batch_size: 32
+  max_batches: 4
+  rollout_horizons: [1, 5, 10]

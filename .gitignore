@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments and packaging
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+
+# Logs and experiment trackers
+*.log
+logs/
+wandb/
+tensorboard/
+lightning_logs/
+runs/
+
+# Large data, caches, checkpoints, generated artifacts
+data/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.mp4
+*.mov
+*.avi
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# Media and visualizations
+media/
+videos/
+images/
+vis/
+
+# Editors and OS files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Keep lightweight result summaries in docs/results.
+!docs/results/
+!docs/results/*.csv
+!docs/results/*.md

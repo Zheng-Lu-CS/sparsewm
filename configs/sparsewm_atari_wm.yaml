@@ -1,0 +1,109 @@
+﻿seed: 1
+device: cuda:0
+benchmark: atari
+env_id: ALE/Pong-v5
+output_dir: outputs
+
+data:
+  mode: cached
+  raw_dataset_path: data/atari/Pong_random.pt
+  feature_dataset_path: data/atari/Pong_random_dino.pt
+  sequence_length: 16
+  batch_size: 32
+  num_workers: 0
+  synthetic_if_missing: false
+  synthetic_num_steps: 256
+  synthetic_dino_dim: 384
+  synthetic_num_actions: 6
+
+dino:
+  model_name: dinov2_vits14
+  img_size: 224
+  patch_downsample: 2
+  freeze: true
+  cache_features: true
+
+model:
+  d_model: 512
+  transformer_depth: 2
+  transformer_heads: 8
+  mlp_ratio: 4
+  dropout: 0.0
+  attn_dropout: 0.0
+  norm: rmsnorm
+  activation: silu
+
+adapter:
+  hidden_dim: 1024
+  alpha_init: 0.1
+  target_ema_tau: 0.99
+
+memory:
+  history_length: 8
+  sparse_k: 24
+  use_current_dense: true
+  use_separate_readout_tokens: true
+  use_action_tokens: true
+
+selector:
+  use_quota: true
+  use_score_ema: true
+  score_ema_tau: 0.95
+  diversity_radius: 1
+  local_matching_radius: 1
+  enabled: {structural: true, uncertainty: true, value: true, policy: true, random: true}
+  schedule:
+    stage1_until: 0.20
+    stage2_until: 0.40
+    stage3_until: 0.70
+  quotas:
+    stage1: {structural: 20, uncertainty: 0, value: 0, policy: 0, random: 4}
+    stage2: {structural: 14, uncertainty: 8, value: 0, policy: 0, random: 2}
+    stage3: {structural: 10, uncertainty: 6, value: 6, policy: 0, random: 2}
+    stage4: {structural: 10, uncertainty: 6, value: 4, policy: 2, random: 2}
+
+loss:
+  feature_weight: 1.0
+  corr_feature_weight: 0.2
+  reward_weight: 1.0
+  continue_weight: 1.0
+  value_weight: 0.5
+  local_corr_radius: 1
+  local_corr_lambda_pos: 0.05
+  symlog_twohot: true
+  twohot_bins: 255
+
+saliency:
+  use_value_saliency: true
+  use_policy_saliency: true
+  value_saliency_start: 0.40
+  policy_saliency_start: 0.70
+  loss_ema_tau: 0.99
+  weights_mid: {reward: 0.30, value: 0.50, continue: 0.20, policy: 0.00}
+  weights_late: {reward: 0.25, value: 0.45, continue: 0.20, policy: 0.10}
+
+replay:
+  prioritized: true
+  alpha: 0.5
+  ema_tau: 0.90
+  eps: 1.0e-3
+  weights: {feature: 0.40, reward: 0.25, continue: 0.15, value: 0.10, rare: 0.10}
+
+optim:
+  optimizer: adamw
+  lr: 2.0e-4
+  adapter_lr: 1.0e-4
+  weight_decay: 1.0e-4
+  warmup_updates: 5000
+  scheduler: cosine
+  min_lr_ratio: 0.1
+  grad_clip_norm: 100.0
+  amp: false
+
+train:
+  epochs: 100
+  updates_per_epoch: 1000
+  log_every: 100
+  eval_every: 5
+  save_every: 5
+  debug_shapes: false

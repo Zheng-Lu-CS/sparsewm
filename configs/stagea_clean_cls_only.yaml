@@ -1,0 +1,51 @@
+﻿base_config: sparsewm_atari_wm.yaml
+run_name: cls_only
+seed: 1
+output_dir: outputs/stagea_clean_pong_seed1
+data:
+  feature_dataset_path: data/atari/Pong_random_dino.pt
+  raw_dataset_path: data/atari/Pong_random.pt
+  sequence_length: 64
+  batch_size: 256
+  # The trainer keeps the deterministic 64-step sampling window, but only
+  # materializes the suffix needed by H=8 training/eval windows.
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
+  prefetch_factor: 2
+  train_fraction: 0.8
+  split_seed: 1
+  synthetic_if_missing: false
+memory:
+  mode: sparse_history
+  history_length: 8
+  sparse_k: 0
+selector:
+  enabled: {structural: false, uncertainty: false, value: false, policy: false, random: false}
+  quotas:
+    stage1: {structural: 0, uncertainty: 0, value: 0, policy: 0, random: 0}
+    stage2: {structural: 0, uncertainty: 0, value: 0, policy: 0, random: 0}
+    stage3: {structural: 0, uncertainty: 0, value: 0, policy: 0, random: 0}
+    stage4: {structural: 0, uncertainty: 0, value: 0, policy: 0, random: 0}
+optim:
+  amp: bf16
+loss:
+  multistep_feature_weights:
+    3: 0.1
+    5: 0.05
+train:
+  epochs: 1
+  updates_per_epoch: 2000
+  max_updates: 2000
+  ddp_global_batch_size: true
+  log_every: 100
+  eval_every: 200
+  save_every: 1000
+eval:
+  batch_size: 64
+  rollout_batch_size: 32
+  max_batches: 4
+  rollout_horizons: [1, 5, 10]
+visualization:
+  enabled: true
+  max_images: 16

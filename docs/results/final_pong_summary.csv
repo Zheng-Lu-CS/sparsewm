@@ -1,0 +1,8 @@
+run,env_id,seed,update,train_loss_feature,val_loss_feature,val_loss_corr,val_loss_reward,val_loss_continue,val_loss_value,val_rollout_feature_1,val_rollout_feature_5,val_rollout_feature_10,rollout_mode,memory_total_tokens,memory_token_reduction_vs_full_history,nan_or_oom,output_dir
+structural_random_k_fixed_indices_rollout,ALE/Pong-v5,1,2000,0.0152,0.0146,0.0142,0.0115,0.0,0.012,0.0155,0.0252,0.0344,fixed_indices,277,2.1264,no,outputs/final/Pong/structural_random_k_fixed_indices_rollout
+current_only,ALE/Pong-v5,1,2000,0.0152,0.0147,0.0141,0.0098,0.0,0.0098,0.0155,0.0269,0.0388,autoregressive,69,8.5362,no,outputs/final/Pong/current_only
+cls_only,ALE/Pong-v5,1,2000,0.015,0.0149,0.0143,0.0092,0.0,0.0093,0.0155,0.0313,0.0516,autoregressive,85,6.9294,no,outputs/final/Pong/cls_only
+structural_only,ALE/Pong-v5,1,2000,0.0154,0.015,0.0144,0.0329,0.0,0.0323,0.0157,0.0255,0.0341,autoregressive,277,2.1264,no,outputs/final/Pong/structural_only
+structural_random_k,ALE/Pong-v5,1,2000,0.0157,0.015,0.0144,0.0088,0.0,0.0088,0.016,0.0259,0.0359,autoregressive,277,2.1264,no,outputs/final/Pong/structural_random_k
+full_history,ALE/Pong-v5,1,2000,0.017,0.0155,0.0148,0.0091,0.0,0.0091,0.0165,0.0257,0.0346,autoregressive,589,1.0,no,outputs/final/Pong/full_history
+random_k,ALE/Pong-v5,1,2000,0.0182,0.0177,0.0171,0.0095,0.0,0.0095,0.0185,0.0387,0.0627,autoregressive,277,2.1264,no,outputs/final/Pong/random_k

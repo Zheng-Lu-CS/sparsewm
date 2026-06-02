@@ -1,0 +1,8 @@
+run,env_id,seed,update,train_loss_feature,val_loss_feature,val_loss_corr,val_loss_reward,val_loss_continue,val_loss_value,val_rollout_feature_1,val_rollout_feature_5,val_rollout_feature_10,rollout_mode,memory_total_tokens,memory_token_reduction_vs_full_history,nan_or_oom,output_dir
+full_history,ALE/Seaquest-v5,1,2000,0.0003,0.0003,0.0003,0.051,0.0427,0.0511,0.0003,0.0007,0.0013,autoregressive,589,1.0,no,outputs/final/Seaquest/full_history
+random_k,ALE/Seaquest-v5,1,2000,0.0004,0.0004,0.0003,0.051,0.043,0.051,0.0003,0.0006,0.0011,autoregressive,277,2.1264,no,outputs/final/Seaquest/random_k
+structural_random_k_fixed_indices_rollout,ALE/Seaquest-v5,1,2000,0.0004,0.0004,0.0004,0.0511,0.0427,0.0511,0.0003,0.0007,0.0012,fixed_indices,277,2.1264,no,outputs/final/Seaquest/structural_random_k_fixed_indices_rollout
+structural_only,ALE/Seaquest-v5,1,2000,0.0004,0.0004,0.0004,0.0511,0.043,0.0511,0.0003,0.0007,0.0015,autoregressive,277,2.1264,no,outputs/final/Seaquest/structural_only
+cls_only,ALE/Seaquest-v5,1,2000,0.0005,0.0004,0.0004,0.0509,0.043,0.0511,0.0003,0.0009,0.0016,autoregressive,85,6.9294,no,outputs/final/Seaquest/cls_only
+current_only,ALE/Seaquest-v5,1,2000,0.0005,0.0004,0.0004,0.051,0.0432,0.0511,0.0003,0.0007,0.0018,autoregressive,69,8.5362,no,outputs/final/Seaquest/current_only
+structural_random_k,ALE/Seaquest-v5,1,2000,0.0004,0.0004,0.0004,0.0511,0.0427,0.0511,0.0004,0.0009,0.0024,autoregressive,277,2.1264,no,outputs/final/Seaquest/structural_random_k

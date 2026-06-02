@@ -1,0 +1,32 @@
+# Install PyTorch separately when you need a CUDA-specific wheel:
+# https://pytorch.org/get-started/locally/
+torch
+torchvision
+torchaudio
+
+numpy
+scipy
+pandas
+scikit-learn
+matplotlib
+tqdm
+PyYAML
+omegaconf
+hydra-core
+einops
+
+gymnasium[atari,accept-rom-license]==0.29.1
+ale-py==0.8.1
+autorom==0.6.1
+AutoROM.accept-rom-license==0.6.1
+
+opencv-python-headless
+pillow
+imageio
+imageio-ffmpeg
+moviepy
+
+tensorboard
+wandb
+rich
+pytest

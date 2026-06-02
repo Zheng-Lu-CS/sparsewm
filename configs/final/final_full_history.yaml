@@ -1,0 +1,10 @@
+base_config: final_cls_only.yaml
+run_name: full_history
+memory:
+  mode: full_history
+  history_length: 8
+  sparse_k: 24
+selector:
+  enabled: {structural: false, uncertainty: false, value: false, policy: false, random: false}
+eval:
+  rollout_mode: autoregressive

@@ -1,0 +1,9 @@
+base_config: slot_final_base.yaml
+run_name: slot_final_structural_prior_latent_memory_seaquest
+env_id: ALE/Seaquest-v5
+data:
+  feature_dataset_path: data/atari/Seaquest_random_dino.pt
+  raw_dataset_path: data/atari/Seaquest_random.pt
+slot_memory:
+  mode: structural_prior_latent_memory
+  structural_prior: true

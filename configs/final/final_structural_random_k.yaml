@@ -1,0 +1,15 @@
+base_config: final_cls_only.yaml
+run_name: structural_random_k
+memory:
+  mode: sparse_history
+  history_length: 8
+  sparse_k: 24
+selector:
+  enabled: {structural: true, uncertainty: false, value: false, policy: false, random: true}
+  quotas:
+    stage1: {structural: 20, uncertainty: 0, value: 0, policy: 0, random: 4}
+    stage2: {structural: 20, uncertainty: 0, value: 0, policy: 0, random: 4}
+    stage3: {structural: 20, uncertainty: 0, value: 0, policy: 0, random: 4}
+    stage4: {structural: 20, uncertainty: 0, value: 0, policy: 0, random: 4}
+eval:
+  rollout_mode: autoregressive

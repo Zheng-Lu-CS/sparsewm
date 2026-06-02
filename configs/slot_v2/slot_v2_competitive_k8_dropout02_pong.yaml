@@ -1,0 +1,8 @@
+base_config: slot_v2_base.yaml
+run_name: slot_v2_competitive_k8_dropout02_pong
+env_id: ALE/Pong-v5
+data:
+  feature_dataset_path: data/atari/Pong_random_dino.pt
+  raw_dataset_path: data/atari/Pong_random.pt
+slot_v2:
+  current_patch_dropout: 0.2

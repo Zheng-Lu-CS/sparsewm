@@ -1,0 +1,16 @@
+﻿base_config: ../stagea_clean_cls_only.yaml
+run_name: cls_only
+output_dir: outputs/final
+memory:
+  mode: sparse_history
+  history_length: 8
+  sparse_k: 0
+selector:
+  enabled: {structural: false, uncertainty: false, value: false, policy: false, random: false}
+  quotas:
+    stage1: {structural: 0, uncertainty: 0, value: 0, policy: 0, random: 0}
+    stage2: {structural: 0, uncertainty: 0, value: 0, policy: 0, random: 0}
+    stage3: {structural: 0, uncertainty: 0, value: 0, policy: 0, random: 0}
+    stage4: {structural: 0, uncertainty: 0, value: 0, policy: 0, random: 0}
+eval:
+  rollout_mode: autoregressive

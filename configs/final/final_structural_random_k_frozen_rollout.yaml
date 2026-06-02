@@ -1,0 +1,4 @@
+base_config: final_structural_random_k.yaml
+run_name: structural_random_k_frozen_rollout
+eval:
+  rollout_mode: fixed_indices
